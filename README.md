@@ -4,6 +4,9 @@ Animated Nintendo 3DS and 2DS software-launch logo boot wrapper with concurrent 
 
 Builds are available for the **3DS** family and for the **2DS** family (2DS and New 2DS XL). Use the build that matches your console.
 
+### [Known Issues](KNOWN_ISSUES.md)
+
+
 ## Installation
 
 `3ds-anmboot` sits in front of Luma3DS. The SD card root `boot.firm` becomes 3ds-anmboot, while the original Luma3DS `boot.firm` is moved into `/anmboot/`.
