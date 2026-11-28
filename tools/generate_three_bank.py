@@ -15,10 +15,10 @@ SRC_W,SRC_H=36,32
 CENTER_X,CENTER_Y=231,120
 
 
-def parse_logo3_alpha(assets_c: Path):
+def parse_logo3_alpha(assets_c: Path, glyph: str):
     text=assets_c.read_text()
-    m=re.search(r'static const u8 logo_3_native_a\[(\d+)\].*?=\s*\{(.*?)\};',text,re.S)
-    if not m: raise RuntimeError('logo_3_native_a not found')
+    m=re.search(rf'static const u8 logo_{glyph}_native_a\[(\d+)\].*?=\s*\{{(.*?)\}};',text,re.S)
+    if not m: raise RuntimeError(f'logo_{glyph}_native_a not found')
     n=int(m.group(1)); vals=[int(x,16) for x in re.findall(r'0x([0-9A-Fa-f]{2})',m.group(2))]
     if len(vals)!=n or n!=SRC_W*SRC_H: raise RuntimeError((n,len(vals)))
     return np.array(vals,dtype=np.uint8).reshape(SRC_H,SRC_W)
@@ -136,12 +136,13 @@ def write_preview(path,scale_frames,frame_scales,scale_to_id):
 def main():
     ap=argparse.ArgumentParser(); here=Path(__file__).resolve().parent; root=here.parent
     ap.add_argument('--assets-c',type=Path,default=root/'arm11/assets.c')
+    ap.add_argument('--glyph',default='3',choices=['3','2'])
     ap.add_argument('--anim-c',type=Path,default=root/'arm11/native_anim.c')
     ap.add_argument('-o','--out',type=Path,default=root/'arm11/three_bank.bin')
     ap.add_argument('--header',type=Path,default=root/'arm11/three_bank.h')
     ap.add_argument('--preview',type=Path,default=root/'three_bank_preview.png')
     a=ap.parse_args()
-    src=parse_logo3_alpha(a.assets_c); frame_scales=parse_intro_scales(a.anim_c)
+    src=parse_logo3_alpha(a.assets_c,a.glyph); frame_scales=parse_intro_scales(a.anim_c)
     unique=[]
     for s in frame_scales:
         if s not in unique: unique.append(s)
