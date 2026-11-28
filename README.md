@@ -45,6 +45,8 @@ SD:/
 
 On a normal boot, 3ds-anmboot plays the Nintendo 3DS launch animation while Luma3DS performs its ARM9-side startup work, then hands control over to Luma. The 2DS build plays the Nintendo 2DS launch animation instead. Normal Luma boot-key behavior is preserved: when boot keys are held, the wrapper falls back to Luma's own ARM11 helper.
 
+### NOTE: if you want to update your CFW(boot.firm) do not update via universal-updater(db) or any other homebrew store, as it would replace 3dsanmboot, instead transfer it via ftpd or by manually taking out the sd to `/anmboot/` and replace the existing boot.firm there
+
 ## Build
 
 Requirements:
@@ -56,7 +58,7 @@ Requirements:
 - LLD
 - `llvm-objcopy`
 
-On Windows, install the LLVM tools with `winget install LLVM.LLVM` (if you are in powershell you can add the PATH manually by executing `$env:Path += ";C:\Program Files\LLVM\bin"`), then double-click `build.bat` and choose one of the four builds from the menu. Run `build.bat -dev` to build all four.
+On Windows, install the LLVM tools with `winget install LLVM.LLVM` (if you are in powershell you can add the PATH manually by executing `$env:Path += ";C:\Program Files\LLVM\bin"`), then do `.\build.bat` and choose one of the four builds from the menu. Run `.\build.bat -dev` to build all four.
 
 ### 3DS
 
